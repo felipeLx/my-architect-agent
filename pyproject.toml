@@ -1,0 +1,37 @@
+[project]
+name = "da-agents"
+version = "0.1.0"
+description = "Personal local agents (smolagents + Ollama) for SQL, PySpark, Airflow and AWS work, with Claude as reviewer."
+requires-python = ">=3.11"
+dependencies = [
+    "smolagents[litellm,gradio]>=1.20",
+    "python-dotenv",
+    "httpx",
+    "duckdb",
+    "sqlglot",
+    "sqlfluff",
+    "ruff",
+    "pytest",
+    "chromadb",
+    "anthropic",
+]
+
+[project.optional-dependencies]
+# PySpark needs a JDK (17+) on PATH. Install with: pip install -e ".[spark]"
+spark = ["pyspark>=3.5", "chispa"]
+# AWS mocking for tests the agent writes
+aws = ["boto3", "moto[s3,glue,athena]"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
